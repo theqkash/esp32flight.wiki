@@ -1,0 +1,1 @@
+[esp32flight](https://github.com/theqkash/esp32flight) - MIT (c) [theqkash](https://github.com/theqkash) | [Flash from your browser](https://theqkash.github.io/esp32flight/) | [Discord](https://discord.gg/CwH8XKRnpz) | [Support on Ko-fi](https://ko-fi.com/theqkash)
