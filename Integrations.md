@@ -49,3 +49,19 @@ http://192.168.1.50:8080/data/aircraft.json
 ```
 
 The device then reads aircraft straight from your antenna instead of the internet APIs: faster updates, no rate limits, and it keeps working without internet. When the receiver is unreachable, the device falls back to the internet sources automatically and returns to the receiver when it comes back.
+
+### Where is my aircraft.json?
+
+Practically every feeder setup runs a dump1090-family decoder underneath, and that decoder serves the JSON we need. Find your receiver's IP (your router's client list, or the address you already use for its status page), then try these in a normal browser:
+
+| Your setup | URL to try |
+|---|---|
+| Flightradar24 Pi24 image | `http://<ip>:8080/data/aircraft.json` |
+| fr24feed installed on top of Raspbian | `http://<ip>:8080/data/aircraft.json` or `http://<ip>/dump1090/data/aircraft.json` |
+| FlightAware PiAware / SkyAware | `http://<ip>:8080/data/aircraft.json` or `http://<ip>/skyaware/data/aircraft.json` |
+| dump1090 / dump1090-mutability / readsb (your own) | `http://<ip>:8080/data/aircraft.json` |
+| adsb.im / ADSB.lol images | `http://<ip>/tar1090/data/aircraft.json` |
+
+You are looking for a page of raw JSON that starts with `{ "now": ...` and contains an `aircraft` array. When one of the URLs shows that, paste exactly that URL into **Local receiver aircraft.json URL** and save. The header status line shows when the device is feeding from your receiver.
+
+Two things that do NOT work: the Flightradar24 feeder status page (`http://<ip>:8754`) serves its own format, not aircraft.json; and `flights.json` from that page is not it either. If none of the URLs answer, your dump1090 may have its web server disabled: on Pi24 it is on by default, elsewhere start the decoder with `--net`.
