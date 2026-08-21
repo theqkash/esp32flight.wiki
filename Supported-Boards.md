@@ -1,13 +1,20 @@
 # Supported Boards
 
-Five boards run esp32flight. The 800x480 family shares a single auto-detecting binary; the 7B and the Tab5 have dedicated builds because their panels differ.
+Ten board configurations run esp32flight. The Waveshare 800x480 family and the Guition share a single auto-detecting binary; everything else has a dedicated build.
 
 | Board | Screen | Flash file | Notes |
 |---|---|---|---|
 | Waveshare ESP32-S3-Touch-LCD-7 | 7" 800x480 | `esp32flight-vX.Y.Z-full.bin` | The original target, best tested |
-| Waveshare ESP32-S3-Touch-LCD-4.3 / 4.3B | 4.3" 800x480 | `esp32flight-vX.Y.Z-8mb-full.bin` | Same electronics, smaller panel, 8 MB flash module |
-| Guition JC8048W550 | 5" 800x480 | `esp32flight-vX.Y.Z-guition-full.bin` | Budget option (~$20) |
-| Waveshare ESP32-S3-Touch-LCD-7B | 7" 1024x600 | `esp32flight-vX.Y.Z-7b-full.bin` | Sharper panel, real brightness control |
+| Waveshare ESP32-S3-Touch-LCD-4.3 / 4.3B / 5 | 4.3-5" 800x480 | `esp32flight-vX.Y.Z-8mb-full.bin` | 8 MB (N8R8) units; 16 MB units take the standard file |
+| Waveshare ESP32-S3-Touch-LCD-7B | 7" 1024x600 | `esp32flight-vX.Y.Z-7b-full.bin` | Sharpest panel, real brightness control |
+| Waveshare ESP32-S3-Touch-LCD-7C / 7C BOX | 7" 800x480 | `esp32flight-vX.Y.Z-7c-full.bin` | Boxed: enclosure, battery, audio hardware |
+| Guition JC8048W550 | 5" 800x480 | `esp32flight-vX.Y.Z-guition-full.bin` | Budget option (~$15) |
+| Sunton ESP32-4827S043 (C) | 4.3" 480x272 | `esp32flight-vX.Y.Z-sunton43-full.bin` | Capacitive touch; UI downscales cleanly |
+| Sunton ESP32-4827S043R | 4.3" 480x272 | `esp32flight-vX.Y.Z-sunton43r-full.bin` | Resistive touch (XPT2046) variant |
+| Sunton ESP32-8048S070 + clones | 7" 800x480 | `esp32flight-vX.Y.Z-sunton70-full.bin` | Community bench-tuned colors and centering |
+| Elecrow CrowPanel 5.0 | 5" 800x480 | `esp32flight-vX.Y.Z-crowpanel-full.bin` | 4 MB class: no OTA, logos on demand |
+| Elecrow CrowPanel 7.0 + Amazon 7" rebrands | 7" 800x480 | `esp32flight-vX.Y.Z-crowpanel70-full.bin` | 4 MB class; most unbranded Amazon 7" HMI boards |
+| BigTreeTech Panda Touch | 5" 800x480 | `esp32flight-vX.Y.Z-pandatouch-full.bin` | Replaces the Bambu-remote firmware; battery inside |
 | M5Stack Tab5 | 5" 1280x720 | `esp32flight-vX.Y.Z-tab5-full.bin` | ESP32-P4, portable form factor |
 
 The [browser flasher](https://theqkash.github.io/esp32flight/) has one button per board and picks the right files for you. The `-ota.bin` files are for updating an already-running device from its web panel; see [Updating](Updating).
@@ -37,12 +44,35 @@ The higher-resolution 7" variant: 1024x600 (ST7262 panel, GT911 touch) with a CH
 - Needs its own build (`-7b` files); the 800x480 binary shows a scrambled picture on it.
 - At 60% more pixels the UI is somewhat less smooth than on 800x480 boards; rendering optimizations are planned.
 
+## Waveshare ESP32-S3-Touch-LCD-7C / 7C BOX
+
+The boxed 7": the classic 800x480 panel family in an enclosure with a battery, speakers, microphones (ES8389 codec) and isolated IO on a terminal block. 32 MB flash on board; the firmware uses the standard 16 MB layout for now, and the audio hardware is not used by the radar yet.
+
+## Sunton ESP32-4827S043 (C and R)
+
+The Guition's low-res sibling: 4.3" 480x272, same pins. The capacitive "C" and resistive "R" (XPT2046 over the SD-card SPI bus) variants each have their own build; "N"/no-touch units are not supported. The UI renders its 800x480 design proportionally downscaled. Community-contributed.
+
+## Sunton ESP32-8048S070 and its clones
+
+The 7" Sunton and the unbranded AliExpress/Amazon boards built on the same design. Colors (R/B bus halves) and the display window were bench-tuned by a community owner - the shipping pin map is hardware-confirmed.
+
+## Elecrow CrowPanel 5.0 and 7.0
+
+Elecrow's HMI panels and, in the 7.0's case, most of the unbranded 7" Amazon boards (they are rebrands - the module marking N4R8 gives them away). The N4R8 module means the 4 MB flash class: a single app slot, **no OTA** (update via the browser flasher, settings survive), and a logo-less asset set with logos fetched on demand.
+
+**Unbranded 7" board and not sure if it is a Sunton clone or a CrowPanel rebrand?** Read the metal ESP32 module: `N16R8` = Sunton build, `N4R8` = CrowPanel 7.0 build. A wrong pick costs nothing - the screen stays black, flash the other file.
+
+## BigTreeTech Panda Touch
+
+BTT's Bambu-printer pendant is a regular ESP32-S3 smart display underneath (5" 800x480, GT911, battery), with the pin map published in BTT's own SDK. Flashing esp32flight **replaces the stock Bambu-remote firmware** - back it up first (`esptool.py --chip esp32s3 read_flash 0 0x1000000 backup.bin` restores it later). Like the 7B, the panel needs the memory buses at 120 MHz; the shipped build carries that.
+
 ## M5Stack Tab5
 
 A very different animal: ESP32-P4 (not S3), 5" 1280x720 IPS panel, battery-powered portable form factor.
 
 - Needs the `-tab5` build; this is a different chip family, so it is flashed with `--chip esp32p4` and the bootloader sits at `0x2000` (the browser flasher handles this for you).
 - Wi-Fi is provided by an on-board C6 co-processor.
+- Three display generations exist in the wild (ILI9881C + GT911, ST7123, ST7121); the firmware detects yours at boot.
 
 ## Something else?
 
