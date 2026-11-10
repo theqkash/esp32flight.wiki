@@ -6,6 +6,7 @@ The panel language follows your browser; the device UI language is set separatel
 
 ## Live tab
 
+- **Track a flight** card at the top: type a callsign, registration or hex, or take the selected flight with **Use selected**, then **Track**. **Stop** returns to your own sky. Applies at once, no restart.
 - A Leaflet map with every tracked aircraft: per-class markers rotated to their track, flight trails, country flags, and popup cards with route, altitude, speed and photo link.
 - Click a marker for its route line (great-circle track between origin and destination).
 - The flight table below mirrors the device list: logo, callsign with flight number, type, altitude, speed, distance, route. Numeric columns are right-aligned and locale-proof.
@@ -26,7 +27,11 @@ Three cards deserve a mention:
 
 - **Firmware update**: upload an `-ota.bin` here. The card names the exact file for your board. Uploads are rejected unless OTA is unlocked on the device, and a file built for a different board is refused before writing. See [Updating](Updating).
 - **Backup**: download the complete configuration (including Wi-Fi credentials and API keys) as JSON, or restore from a previously saved file. One click each way.
-- **Display**: theme, units, night mode and the brighter map tiles toggle, applied live.
+- **Display**: theme, units, language, night mode, screensaver schedule, always-nearest, brightness and the map toggles.
+- **Integrations**: also holds the **FlightAware calls per month** budget with this month's usage and estimated cost.
+- **Physical controls**: the button and encoder mapper with learn mode (see [Integrations](Integrations#physical-buttons-and-knobs)).
+
+The panel follows your system's light or dark mode.
 
 ## API tab
 

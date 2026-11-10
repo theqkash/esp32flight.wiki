@@ -17,6 +17,9 @@ With a panel password set, every endpoint requires HTTP Basic Auth: `curl -u adm
 | `/api/airport` | GET | Airport lookup: `?code=EDDF` (ICAO or IATA) returns name, city, coordinates |
 | `/screen.bmp` | GET | Live screenshot of the display as BMP |
 | `/metrics` | GET | Prometheus metrics: aircraft counts, session records, heap |
+| `/api/input` | GET/POST | Run a named action: `?action=zoom_in` or `{"action":"screen_off"}`; the list of actions is on the [Integrations](Integrations#physical-buttons-and-knobs) page, an unknown action answers 422 with the full list |
+| `/api/input/last` | GET | Last physical button/encoder event (the panel's learn mode) |
+| `/api/track` | GET/POST | Track one flight anywhere: `{"id":"LOT3AB","on":true}`, `{"on":false}` to stop; applied at once, no restart |
 | `/ota` | POST | Firmware update; 403 unless unlocked on the device, 400 if the file is built for a different board |
 
 ## Examples
@@ -44,6 +47,20 @@ curl -X POST -H "Content-Type: application/json" \
 ```
 
 Any field from `/api/backup` can be POSTed back; unknown fields are ignored, omitted fields keep their value. POSTing a full backup file restores everything (this is exactly what the panel's Restore button does).
+
+Follow a friend's flight, then go back to your own sky:
+
+```sh
+curl -X POST -d '{"id":"EZY15WR","on":true}' http://esp32flight.local/api/track
+curl -X POST -d '{"on":false}' http://esp32flight.local/api/track
+```
+
+Screen off for the night from an automation, and back on:
+
+```sh
+curl -X POST -d '{"action":"screen_off"}' http://esp32flight.local/api/input
+curl -X POST -d '{"action":"screen_on"}' http://esp32flight.local/api/input
+```
 
 Grab a screenshot and convert it (macOS):
 

@@ -25,6 +25,7 @@ Everything else, views, layers, filters, integrations, alerts, themes, languages
 
 ## Tips
 
+- In the background the app stops all network traffic (aircraft, lookups, FlightAware) and resumes when it comes back on screen.
 - The app keeps the screen awake while in the foreground; it is designed to be a desk radar, so an old phone or tablet on a stand makes a fine dedicated display.
 - Location: the app uses the same IP-based auto location as the device, plus the same city and airport-code search. It does not use the phone's GPS.
 - The web panel on port 8080 means you can flip switches from your computer while the phone sits on the shelf.

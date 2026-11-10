@@ -25,7 +25,7 @@ If no port shows up, try another cable or install the CH343 driver (most systems
 esptool.py --chip esp32s3 -b 230400 write_flash 0x0 esp32flight-vX.Y.Z-full.bin
 ```
 
-(Tab5 is an ESP32-P4: use `--chip esp32p4`.)
+(The ESP32-P4 boards - Tab5, JC8012P4A1, CrowPanel Advanced 10.1 - use `--chip esp32p4`.)
 
 ## 3. First boot: Wi-Fi
 

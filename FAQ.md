@@ -17,10 +17,10 @@ Some networks block mDNS. Find the device IP in Settings > Network on the touchs
 ## Traffic
 
 **No aircraft, or far fewer than flightradar24 shows.**
-Check your filters first: Hide ground, Airline only, altitude band, class filter and the airport filter all trim the list, and the radius might be small. The community ADS-B networks also cover less than FR24 in some regions (no MLAT-only, no satellite); a [local receiver](Integrations#local-ads-b-receiver-dump1090--readsb) gives you everything your own antenna hears.
+Check your filters first: Hide ground, Airline only, altitude band, class filter and the airport filter all trim the list, and the radius might be small. The community ADS-B networks (adsb.lol and adsb.fi; airplanes.live closed its public API in 2026) also cover less than FR24 in some regions; a [local receiver](Integrations#local-ads-b-receiver-dump1090--readsb) gives you everything your own antenna hears, alone or together with the internet sources.
 
 **A flight shows no route or the wrong route.**
-Routes come from community databases keyed by callsign, cross-checked against the aircraft's actual position; entries that fail the position check are hidden rather than shown wrong. Charter, cargo, ferry and military flights often have no entry anywhere. A [FlightAware key](Integrations#flightaware-flight-numbers-and-routes) adds live flight plans, which fixes most gaps.
+Routes come from community databases keyed by callsign, cross-checked against the aircraft's actual position; entries that fail the position check are hidden rather than shown wrong. Charter, cargo, ferry and military flights often have no entry anywhere. A [FlightAware key](Integrations#flightaware-flight-numbers-and-routes) adds live flight plans for the flight you are looking at (billed per call, under a monthly budget you set).
 
 **An airline logo is missing or a type looks wrong.**
 Logos exist for ~1300 airlines; small operators may not have one. Wrong type codes usually come from the upstream aircraft database and are worth reporting there (the data sources are listed in the [README](https://github.com/theqkash/esp32flight#data-sources-free-the-two-marked-layers-take-your-own-free-key)).
@@ -40,7 +40,16 @@ Use the browser flasher with *Erase device* unchecked, or OTA, and settings surv
 Update: a screensaver-related crash with exactly this signature was fixed in 0.4.3. If you still see restarts on the current version, open an issue with your board and the log from `/api/log`.
 
 **Rendering feels less smooth on the 7B.**
-Known: 1024x600 pushes 60% more pixels through the same chip. Optimizations are planned.
+1024x600 pushes 60% more pixels through the same chip, so it will never be quite as fluid as the 800x480 boards. 0.4.7 fixed the 7B's long-uptime problems (vanishing logos, shifted picture with lines, black map after returning to it); update if you see any of those.
+
+**The screen jumps or flickers for a moment at boot.**
+Fixed in 0.4.7: the jump was caused by the task watchdog's own report while a secure connection was being set up.
+
+**FlightAware charged me a lot.**
+Firmware before 0.4.7 looked up far too many flights (#37). Update, then check **FlightAware calls per month** in the web panel: lookups stop at that budget, and the panel shows the calls and estimated cost so far. Questions about an existing invoice can only be answered by FlightAware.
+
+**Can I see a specific flight that is not near me?**
+Yes, with [Track a flight](Screens#track-a-flight).
 
 **Can I run it in portrait?**
 No, the UI is designed for landscape 800x480 and up.

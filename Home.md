@@ -9,11 +9,11 @@ This wiki describes every screen, setting and feature in detail. If you just wan
 | Page | What it covers |
 |---|---|
 | [Getting Started](Getting-Started) | Buy a board, flash it from the browser, first boot, Wi-Fi and location |
-| [Supported Boards](Supported-Boards) | All ten board configurations, which file to flash, differences and quirks |
+| [Supported Boards](Supported-Boards) | All fourteen board configurations, which file to flash, differences and quirks |
 | [Screens](Screens) | Every view on the device: flight card, map, radar, stats, retro, screensaver |
 | [Settings](Settings) | Every switch and field on the device, tab by tab |
 | [Layers](Layers) | ISS, weather balloons, ships (AIS), airspace zones, rain radar, TAF |
-| [Integrations](Integrations) | Push notifications, Home Assistant, FlightAware, webhooks, watchlist, your own receiver |
+| [Integrations](Integrations) | Push notifications, Home Assistant, FlightAware (with its monthly budget), webhooks, watchlist, your own receiver, physical buttons and knobs |
 | [Web Panel](Web-Panel) | The built-in website: live map, history, settings, backup and restore |
 | [Updating](Updating) | OTA updates, the browser flasher, which file for which board, how your settings survive |
 | [Android App](Android-App) | The same radar as an APK: differences and setup |

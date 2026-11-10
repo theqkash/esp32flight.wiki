@@ -23,6 +23,7 @@ If a connection fails, the status line tells you why (wrong password vs. network
 | City search | Type a city name, pick from results; also accepts airport codes (ICAO/IATA) to center exactly on an airport |
 | Latitude / Longitude | Manual coordinates, for when you know exactly where you are |
 | Search radius | 1 to 250 NM around the center; this is the radar circle |
+| Track a flight + Track mode | A callsign, registration or hex to follow anywhere in the world; with Track mode on, the screen shows only that flight while it is in the air (see [Screens](Screens#track-a-flight)) |
 
 City search understands native names ("München", "Warszawa") and searches in the device language.
 
@@ -51,11 +52,13 @@ Comma-separated registration or callsign prefixes (e.g. `SP-LR,RCH,A388`); match
 
 Pick any mix of Airliner, Light, Helicopter, Military and Other. The class also colors the type code in the list and the markers on maps.
 
+**Route on list and radar**: origin and destination codes on the list rows, city names in the tapped-aircraft bubble. Off by default.
+
 ## Integrations
 
 ![integrations tab](images/settings-integrations.png)
 
-The keyboard-heavy fields, covered in detail on the [Integrations](Integrations) page: ntfy.sh push topic, webhook URL, FlightAware key, local dump1090/readsb receiver URL, MQTT broker, plus the two [layer](Layers) keys (openAIP, aisstream.io).
+The keyboard-heavy fields, covered in detail on the [Integrations](Integrations) page: ntfy.sh push topic, webhook URL, FlightAware key, local dump1090/readsb receiver URL with **Use local receiver** and **Plus internet sources** switches, MQTT broker, the two [layer](Layers) keys (openAIP, aisstream.io), and the map tile source (CARTO key or a custom tile URL, see [Screens](Screens#map-tiles)). The FlightAware monthly call budget is set in the [Web Panel](Web-Panel).
 
 ## System
 
@@ -66,10 +69,11 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Setting | What it does |
 |---|---|
 | Theme | 7 color themes |
-| Language | English / Polski |
+| Language | English / Polski / Magyar |
 | Units | Aviation (ft, kt) or Metric (m, km/h) |
 | METAR | Raw or Decoded (plain-language wind, visibility, clouds) |
 | Auto-cycle through flights | Off = pin and follow one flight |
+| Always show nearest | The flight card follows the closest aircraft; a tap on another one shows it for 30 s |
 
 **Screen**
 
@@ -78,7 +82,11 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Night mode | Dimmed dark palette, manual hours (From/To) or Auto (sunset to sunrise, computed for your location) |
 | Map screensaver after (min) | Idle minutes before [ambient mode](Screens#map-screensaver-ambient-mode), 0 = off |
 | Screensaver style | Sky map or Retro radar |
+| Screensaver only between + From/To | Allow the screensaver only inside these hours; it closes when the window ends |
 | Brighter map tiles | Lifts the dark basemap for readable street detail |
+| Map on retro radar | Your map under the retro sweep |
+| 12-hour clock (AM/PM) | 12 h clock everywhere a time is shown |
+| Brightness control + slider | Master switch (off by default) and 5-100 % slider, on boards whose backlight can dim (7B, CrowPanel Advance, Tab5, JC8012P4A1, Guition, Sunton) |
 
 **Layers** are described on their [own page](Layers): rain radar, airspace zones, ISS, weather balloons, ships, TAF, with the two API key fields.
 

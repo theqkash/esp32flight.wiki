@@ -13,7 +13,9 @@ Every aircraft within your radius, nearest first: airline logo, callsign (plus t
 - Tap a row to select that flight; the right panel follows the selection.
 - With the [ship layer](Layers) on, a toggle above the list switches between **Planes**, **Ships** and **All**. The choice also decides what the radar and map draw.
 
-By default the selection auto-cycles through flights every few seconds. Turn **Auto-cycle through flights** off in Settings to pin one flight and follow it.
+By default the selection auto-cycles through flights every few seconds. Turn **Auto-cycle through flights** off in Settings to pin one flight and follow it, or turn **Always show nearest** on to keep the closest aircraft on the flight card.
+
+With **Route on list and radar** on, each row also shows the origin and destination codes.
 
 ## Flight card
 
@@ -26,7 +28,7 @@ The detail view for the selected flight:
 - Altitude, speed, vertical rate, distance, track and registration
 - Squawk and ADS-B category, with emergencies called out loudly
 - The **spotter line**: which way to look (compass direction and elevation above the horizon) and a flyover prediction ("passes you in ~3 min at 1.2 km")
-- Aircraft photo from planespotters.net; tap it for full screen
+- Aircraft photo from planespotters.net, with the photographer credited (airport-data.com as a fallback); tap it for full screen
 - The **Map** button opens the full-screen route map
 
 ![aircraft photo](images/photo.png)
@@ -47,7 +49,11 @@ A full-screen map with the great-circle track between origin and destination, th
 
 The route map embedded in the right panel: the selected flight's track scaled to fit, from a short domestic hop to a half-globe long-haul arc, with a compact flight card below (airline, route, progress, ETA). It follows the selection as the list auto-cycles, which makes it a pleasant "where is everyone going" mode. Tap the map to open the full-screen [route map](#route-map).
 
-Map tiles come from CARTO (OpenStreetMap data) and are cached in RAM; the world-scale views use a bundled NASA Blue Marble map, so they render even before any tiles arrive. The optional **rain radar** overlay and **brighter map tiles** toggle live in [Settings](Settings).
+The world-scale views use a bundled NASA Blue Marble map, so they render even before any tiles arrive. The optional **rain radar** overlay (refreshed every 10 minutes) and **brighter map tiles** toggle live in [Settings](Settings).
+
+### Map tiles
+
+By default the maps use OpenStreetMap tiles restyled dark on the device. With a free key from carto.com/basemaps/apikey (**CARTO basemaps key**) you get CARTO's native dark and light styles, and **Custom tile URL template** points the maps at any 256 px `{z}/{x}/{y}` PNG server, shown as served. Tiles are cached in flash, so repeat views are instant.
 
 ## Radar view
 
@@ -74,13 +80,17 @@ Session statistics since the last restart:
 
 ![retro radar](images/retro-view.png)
 
-A green CRT radar with a sweeping beam, afterglow blips and callsigns, because some things simply belong on a desk. Purely decorative, fully live.
+A green CRT radar with a sweeping beam, afterglow blips and callsigns, because some things simply belong on a desk. Purely decorative, fully live. With **Map on retro radar** on, your area shows under the sweep: coastlines on CARTO tiles, a phosphor rendering of the map with OpenStreetMap or a custom tile server.
 
 ## Map screensaver (ambient mode)
 
 ![ambient screensaver](images/ambient-map.png)
 
 After a configurable idle time (**Map screensaver after** in Settings, 0 disables it) the device switches to a calm full-screen mode: your observation circle on the map, every aircraft in range, a large clock and current weather. Tap any plane for its route; tap anywhere else to wake up.
+
+- **Tap the clock** in the header to start the screensaver right away.
+- **Screensaver only between** limits it to a time window; outside it the radar stays up, and a running screensaver closes when the window ends.
+- Home Assistant (the **Start screensaver** button), `POST /api/input {"action":"screensaver"}` and physical buttons can start it too.
 
 Two styles are available under **Screensaver style**:
 
@@ -94,3 +104,7 @@ Two styles are available under **Screensaver style**:
 ![ships list](images/list-ships.png)
 
 With the [AIS layer](Layers) active, ships get their own detail card: name, type, destination, speed and position, plus a marker on the map and radar. Clusters of ships collapse into count badges at low zoom.
+
+## Track a flight
+
+Follow one flight anywhere in the world, for example when family or a friend is on board. Enter a callsign, registration or hex in the web panel (**Track a flight** card), on the device (Settings > Location) or with `POST /api/track`. While that flight is in the air, the list holds only it, the flight card shows its route and progress, and the header reads "Tracking ... km away". The screensaver stays off so the flight remains visible. Before take-off the header says it is not in the air yet and your own sky stays on screen. **Stop** brings everything back.
