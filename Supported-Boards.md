@@ -18,7 +18,7 @@ Fourteen board configurations run esp32flight. The Waveshare 800x480 family and 
 | Elecrow CrowPanel Advance 7.0 (V1.2+) | 7" 800x480 | `esp32flight-vX.Y.Z-crowpaneladv70-full.bin` | 16 MB, real brightness control |
 | M5Stack Tab5 | 5" 1280x720 | `esp32flight-vX.Y.Z-tab5-full.bin` | ESP32-P4, portable form factor |
 | Guition JC8012P4A1 | 10.1" 1280x800 | `esp32flight-vX.Y.Z-jc10-full.bin` | ESP32-P4, panel V1; V2 build on the test page |
-| Elecrow CrowPanel Advanced 10.1 P4 | 10.1" 1024x600 | test page only | ESP32-P4, new in 0.4.7, awaiting a hardware report |
+| Elecrow CrowPanel Advanced 10.1 P4 | 10.1" 1024x600 | `esp32flight-vX.Y.Z-elecrow10-full.bin` | ESP32-P4, board revisions V1.1/V1.2 |
 
 The [browser flasher](https://theqkash.github.io/esp32flight/) has one button per board and picks the right files for you. The `-ota.bin` files are for updating an already-running device from its web panel; see [Updating](Updating).
 
@@ -90,9 +90,9 @@ The biggest screen of the fleet: a 10.1" 800x1280 MIPI-DSI panel (the UI runs la
 
 - Two panel revisions exist with different glass: **V1** (rear-case batch up to 2627) is hardware-confirmed and on the flasher; **V2** (batch 2628 and newer) has its own build on the [test page](https://theqkash.github.io/esp32flight/beta.html).
 
-## Elecrow CrowPanel Advanced 10.1 ESP32-P4 (test build)
+## Elecrow CrowPanel Advanced 10.1 ESP32-P4
 
-1024x600 EK79007 MIPI-DSI panel, GT911 touch, ESP32-C6 for Wi-Fi, built from Elecrow's schematic and examples. It is on the [test page](https://theqkash.github.io/esp32flight/beta.html) until an owner confirms it on hardware. Board revisions V1.1 and V1.2 are covered; V1.0 wires the Wi-Fi chip differently.
+1024x600 EK79007 MIPI-DSI panel, GT911 touch, real backlight dimming, ESP32-C6 for Wi-Fi. Hardware-confirmed on board revision V1.2 by its first owner, who also contributed fixes. V1.1 uses the same wiring; V1.0 wires the Wi-Fi chip differently and is not covered.
 
 ## Something else?
 

@@ -17,6 +17,8 @@ By default the selection auto-cycles through flights every few seconds. Turn **A
 
 With **Route on list and radar** on, each row also shows the origin and destination codes.
 
+The header button cycles through the views; **Views in the header button cycle** in Settings leaves out the ones you never use, and the button icon always shows where the next press goes.
+
 ## Flight card
 
 ![flight card](images/flight-card.png)
@@ -89,6 +91,7 @@ A green CRT radar with a sweeping beam, afterglow blips and callsigns, because s
 After a configurable idle time (**Map screensaver after** in Settings, 0 disables it) the device switches to a calm full-screen mode: your observation circle on the map, every aircraft in range, a large clock and current weather. Tap any plane for its route; tap anywhere else to wake up.
 
 - **Tap the clock** in the header to start the screensaver right away.
+- **Labels on the sky screensaver** off leaves only the map and the planes, handy near a busy airport.
 - **Screensaver only between** limits it to a time window; outside it the radar stays up, and a running screensaver closes when the window ends.
 - Home Assistant (the **Start screensaver** button), `POST /api/input {"action":"screensaver"}` and physical buttons can start it too.
 

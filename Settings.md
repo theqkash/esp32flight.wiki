@@ -54,6 +54,8 @@ Pick any mix of Airliner, Light, Helicopter, Military and Other. The class also 
 
 **Route on list and radar**: origin and destination codes on the list rows, city names in the tapped-aircraft bubble. Off by default.
 
+**Window view only** with **From / To (degrees)** and **Min. elevation**: shows only the traffic you can see from a window. The sector runs clockwise from From to To (0 = north, 90 = east, 180 = south, 270 = west, and it may wrap through north); Min. elevation hides aircraft too low above the horizon to clear roofs and trees, with Earth curvature included. A west-facing window is roughly 200 to 340.
+
 ## Integrations
 
 ![integrations tab](images/settings-integrations.png)
@@ -83,6 +85,8 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Map screensaver after (min) | Idle minutes before [ambient mode](Screens#map-screensaver-ambient-mode), 0 = off |
 | Screensaver style | Sky map or Retro radar |
 | Screensaver only between + From/To | Allow the screensaver only inside these hours; it closes when the window ends |
+| Labels on the sky screensaver | Off = map and planes only, no callsign labels; a tap still shows a plane's details |
+| Views in the header button cycle | Tick the views the header button (and `next_view`/`prev_view`) visits; the others are skipped |
 | Brighter map tiles | Lifts the dark basemap for readable street detail |
 | Map on retro radar | Your map under the retro sweep |
 | 12-hour clock (AM/PM) | 12 h clock everywhere a time is shown |
@@ -108,3 +112,7 @@ See [Updating](Updating) for the full update story.
 
 - **Save** restarts the device with the new configuration. Switches marked as immediate (OTA unlock, theme preview) work without saving.
 - The full configuration can be [backed up and restored](Updating#settings-backup-and-restore) from the web panel.
+
+## The on-screen keyboard
+
+Letters, digits and every symbol a Wi-Fi password can contain: the **1#** key opens the symbols page, which since 0.4.8 includes `^`, `` ` ``, `|` and `~` as well.
