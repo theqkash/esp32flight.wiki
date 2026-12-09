@@ -85,6 +85,9 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Map screensaver after (min) | Idle minutes before [ambient mode](Screens#map-screensaver-ambient-mode), 0 = off |
 | Screensaver style | Sky map or Retro radar |
 | Screensaver only between + From/To | Allow the screensaver only inside these hours; it closes when the window ends |
+| Smooth motion | Aircraft glide between updates (~8 s behind live) |
+| Trails | ~15 min altitude-colored trails on radar, screensaver and route map (Filters tab) |
+| Wake-up mode + radius | Screen stays dark until an aircraft comes within the radius |
 | Labels on the sky screensaver | Off = map and planes only, no callsign labels; a tap still shows a plane's details |
 | Views in the header button cycle | Tick the views the header button (and `next_view`/`prev_view`) visits; the others are skipped |
 | Brighter map tiles | Lifts the dark basemap for readable street detail |

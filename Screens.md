@@ -63,7 +63,9 @@ By default the maps use OpenStreetMap tiles restyled dark on the device. With a 
 
 A classic range-ring radar on a real map of your area, north up, with runway strips of nearby airports. Aircraft appear as class-colored plane silhouettes with callsign labels; the selected flight also shows its route endpoints.
 
-- Tap an aircraft to select it. Tap the selected aircraft again to hide its label bubble (it can cover traffic behind it); tap once more to bring it back.
+- Tap an aircraft to select it: a flight card opens at the bottom of the radar (callsign, type, route, altitude, speed). Tap the selected aircraft again to close it.
+- The radar fills the whole screen with traffic, not only your radius: the range ring stays as a distance reference, and planes outside it can be tapped too. Lists, statistics, alerts and FlightAware still count only your radius.
+- Airport tags (JHB, SIN...) are tappable and open an airport card.
 - [Layers](Layers) draw here too: the ISS, weather balloons, ships and airspace outlines. Dense ship traffic collapses into green count badges (visible in the screenshot above, taken near the port of Rotterdam); zoom in with the +/- buttons and they resolve into individual ships.
 - The ring radius follows your search radius and the ring scale is labeled at the bottom.
 
@@ -110,4 +112,15 @@ With the [AIS layer](Layers) active, ships get their own detail card: name, type
 
 ## Track a flight
 
-Follow one flight anywhere in the world, for example when family or a friend is on board. Enter a callsign, registration or hex in the web panel (**Track a flight** card), on the device (Settings > Location) or with `POST /api/track`. While that flight is in the air, the list holds only it, the flight card shows its route and progress, and the header reads "Tracking ... km away". The screensaver stays off so the flight remains visible. Before take-off the header says it is not in the air yet and your own sky stays on screen. **Stop** brings everything back.
+Follow one flight anywhere in the world, for example when family or a friend is on board. With a [push channel](Integrations) set up, you get a notification when it takes off and when it lands. Enter a callsign, registration or hex in the web panel (**Track a flight** card), on the device (Settings > Location) or with `POST /api/track`. While that flight is in the air, the list holds only it, the flight card shows its route and progress, and the header reads "Tracking ... km away". The screensaver stays off so the flight remains visible. Before take-off the header says it is not in the air yet and your own sky stays on screen. **Stop** brings everything back.
+
+## Smooth motion and trails
+
+Two optional switches in Settings > System (also in the web panel):
+
+- **Smooth motion**: aircraft glide between data updates instead of jumping every 8 seconds, like on the big flight-tracking websites. The picture runs about 8 seconds behind live, which is the price of a smooth glide.
+- **Trails**: the last ~15 minutes of every aircraft's path, colored by altitude (low = warm colors, high = cool), on the radar, the sky screensaver and the route map. The selected aircraft and its trail are highlighted.
+
+## Wake-up mode
+
+**Wake-up mode** in Settings > System keeps the screen dark until an aircraft comes within the **wake-up radius**, then lights it on the radar with that aircraft selected and its card open. A few seconds of grace stop it from flickering when a plane sits on the edge, and a tap on the dark screen wakes it without pressing anything underneath.
