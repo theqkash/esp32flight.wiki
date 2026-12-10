@@ -87,6 +87,8 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Screensaver only between + From/To | Allow the screensaver only inside these hours; it closes when the window ends |
 | Smooth motion | Aircraft glide between updates (~8 s behind live) |
 | Trails | ~15 min altitude-colored trails on radar, screensaver and route map (Filters tab) |
+| Traffic on the whole map | On (default): radar and sky map show planes up to the screen edges; lists, alerts and stats still count your radius only. Off downloads less data (Filters tab) |
+| Airport tags on maps | Tappable airport codes on the radar map and the sky screensaver, on by default (Filters tab) |
 | Wake-up mode + radius | Screen stays dark until an aircraft comes within the radius |
 | Labels on the sky screensaver | Off = map and planes only, no callsign labels; a tap still shows a plane's details |
 | Views in the header button cycle | Tick the views the header button (and `next_view`/`prev_view`) visits; the others are skipped |
