@@ -91,6 +91,8 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Airport tags on maps | Tappable airport codes on the radar map and the sky screensaver, on by default (Filters tab) |
 | Satellites you can see | Naked-eye satellites after dusk and pushes before ISS, Tiangong and Hubble passes, see [Layers](Layers#satellites-you-can-see) (Filters tab) |
 | Aurora alerts | Push when the K index could bring the aurora to your horizon, see [Layers](Layers#aurora-alerts) (Filters tab) |
+| Airspace on web panel map | Draws the airspace outlines on the web panel map too, on by default (Filters tab) |
+| Airspace on screensaver | Draws them on the sky map screensaver as well, off by default (Filters tab) |
 | Wake-up mode + radius | Screen stays dark until an aircraft comes within the radius |
 | Labels on the sky screensaver | Off = map and planes only, no callsign labels; a tap still shows a plane's details |
 | Views in the header button cycle | Tick the views the header button (and `next_view`/`prev_view`) visits; the others are skipped |
