@@ -24,7 +24,7 @@ Needs a free key from [aisstream.io](https://aisstream.io): create an account, g
 
 ## Airspace zones (openAIP)
 
-CTR, TMA and danger area outlines drawn on the radar and map, within 50 km of your position.
+CTR, TMA, restricted and danger area outlines drawn on the radar when it shows the map background, around your position and a bit beyond the radar range. Controlled airspace carries its class (`CTR D`, `TMA C`, US Class B shows as `CTR B`). Outlines come from openAIP's map tiles, so they work in every country, the US included, and also show neighbours' zones that reach over your area. They are loaded once after start and again when you move more than 25 km. The web panel map does not draw them.
 
 Needs a free key from [openaip.net](https://www.openaip.net): register, create an API key, paste it into **openAIP API key**.
 
@@ -54,7 +54,7 @@ The stats view shows the wind at the 250 hPa level, roughly FL340 where airliner
 | ISS | yes | yes | | yes | yes |
 | Balloons | yes | yes | | yes | yes |
 | Ships | yes | yes | own mode | yes | yes |
-| Airspaces | yes | yes | | | yes |
+| Airspaces | map background | | | | |
 | TAF | stats view | | | | |
 | Satellites | status line | | | | panel header |
 | Aurora (Kp) | stats view | | | | panel header |
