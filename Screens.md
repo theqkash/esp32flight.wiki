@@ -79,6 +79,7 @@ Session statistics since the last restart:
 - Top airlines by sightings
 - Records: fastest, farthest and highest aircraft, with unique aircraft count
 - Current METAR from the nearest reporting airport, raw or decoded (see Settings), plus an optional [TAF forecast](Layers)
+- [Winds aloft](Layers#winds-aloft) at about FL340 and, with aurora alerts on, the current K index, next to the hourly chart caption
 
 ## Retro view
 

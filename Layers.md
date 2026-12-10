@@ -32,6 +32,20 @@ Needs a free key from [openaip.net](https://www.openaip.net): register, create a
 
 Adds the TAF (terminal aerodrome forecast) of your nearest reporting airport to the stats view, next to the current METAR. The METAR itself is always on and can be shown raw or decoded (Settings > System > METAR).
 
+## Satellites you can see
+
+After dusk, sunlit satellites low enough to catch the sunlight while your sky is dark are often bright enough to see with the naked eye. With **Satellites you can see** on, the device downloads CelesTrak's "visual" set (about 150 of the brightest objects: the ISS, Tiangong, Hubble, old rocket bodies) twice a day and computes their positions itself with the SGP4 orbit model. The radar then shows the highest one above 10 degrees, with its direction and how many others are up (for example `SL-16 R/B 24° NW +3 more`).
+
+A few minutes before a pass of the ISS, Tiangong or Hubble that climbs above 25 degrees in a dark sky, you get a push (ntfy/webhook) and an on-screen note with the time, where it appears and where it is highest. No key needed. Off by default.
+
+## Aurora alerts
+
+With **Aurora alerts** on, the device follows the planetary K index from NOAA's Space Weather Prediction Center and works out the Kp at which the aurora could reach your horizon, from your geomagnetic latitude (about Kp 5 in southern Scandinavia, 7 to 8 in Poland or Germany). When the index gets there after dark, you get a push. The current Kp is on the stats view. Near the equator it simply never fires. No key needed. Off by default.
+
+## Winds aloft
+
+The stats view shows the wind at the 250 hPa level, roughly FL340 where airliners cruise, for example `Wind FL340 295°/44 kt`. It explains why flights heading east are so much faster than the ones going west. It comes with the weather the header already fetches from Open-Meteo, so it costs nothing extra and is always on.
+
 ## Where each layer appears
 
 | Layer | Radar | Map view | List | Screensaver | Web panel map |
@@ -42,3 +56,6 @@ Adds the TAF (terminal aerodrome forecast) of your nearest reporting airport to 
 | Ships | yes | yes | own mode | yes | yes |
 | Airspaces | yes | yes | | | yes |
 | TAF | stats view | | | | |
+| Satellites | status line | | | | panel header |
+| Aurora (Kp) | stats view | | | | panel header |
+| Winds aloft | stats view | | | | panel header |

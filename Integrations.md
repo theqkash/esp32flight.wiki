@@ -84,6 +84,10 @@ You are looking for a page of raw JSON that starts with `{ "now": ...` and conta
 
 Two things that do NOT work: the Flightradar24 feeder status page (`http://<ip>:8754`) serves its own format, not aircraft.json; and `flights.json` from that page is not it either. If none of the URLs answer, your dump1090 may have its web server disabled: on Pi24 it is on by default, elsewhere start the decoder with `--net`.
 
+## airplanes.live key (feeders)
+
+The device merges aircraft from adsb.lol and adsb.fi, which need no key. airplanes.live closed its open API in 2026 and now answers only requests carrying a key, which it gives to people who feed it with their own receiver. If you have one, paste it into **airplanes.live API key** (Integrations tab or web panel) and it becomes a third source. It is then asked at most every 15 seconds, inside its daily allowance for feeders. Without a key it is skipped.
+
 ## Physical buttons and knobs
 
 Buttons and rotary encoders can drive the radar: on a cheap **PCF8574** or **MCP23017** I2C expander wired to the display's touch bus (ESP32-S3 boards), or on free GPIO pins where a board has them (Guition JC8048W550: 17 and 18). Configure them in the web panel, Settings tab, **Physical controls** card: pick the chip and address, then **Add mapping (learn)** and press the button or turn the knob, and pick an action.

@@ -60,7 +60,7 @@ Pick any mix of Airliner, Light, Helicopter, Military and Other. The class also 
 
 ![integrations tab](images/settings-integrations.png)
 
-The keyboard-heavy fields, covered in detail on the [Integrations](Integrations) page: ntfy.sh push topic, webhook URL, FlightAware key, local dump1090/readsb receiver URL with **Use local receiver** and **Plus internet sources** switches, MQTT broker, the two [layer](Layers) keys (openAIP, aisstream.io), and the map tile source (CARTO key or a custom tile URL, see [Screens](Screens#map-tiles)). The FlightAware monthly call budget is set in the [Web Panel](Web-Panel).
+The keyboard-heavy fields, covered in detail on the [Integrations](Integrations) page: ntfy.sh push topic, webhook URL, FlightAware key, local dump1090/readsb receiver URL with **Use local receiver** and **Plus internet sources** switches, MQTT broker, the two [layer](Layers) keys (openAIP, aisstream.io), an airplanes.live key for feeders, and the map tile source (CARTO key or a custom tile URL, see [Screens](Screens#map-tiles)). The FlightAware monthly call budget is set in the [Web Panel](Web-Panel).
 
 ## System
 
@@ -89,6 +89,8 @@ The keyboard-heavy fields, covered in detail on the [Integrations](Integrations)
 | Trails | ~15 min altitude-colored trails on radar, screensaver and route map (Filters tab) |
 | Traffic on the whole map | On (default): radar and sky map show planes up to the screen edges; lists, alerts and stats still count your radius only. Off downloads less data (Filters tab) |
 | Airport tags on maps | Tappable airport codes on the radar map and the sky screensaver, on by default (Filters tab) |
+| Satellites you can see | Naked-eye satellites after dusk and pushes before ISS, Tiangong and Hubble passes, see [Layers](Layers#satellites-you-can-see) (Filters tab) |
+| Aurora alerts | Push when the K index could bring the aurora to your horizon, see [Layers](Layers#aurora-alerts) (Filters tab) |
 | Wake-up mode + radius | Screen stays dark until an aircraft comes within the radius |
 | Labels on the sky screensaver | Off = map and planes only, no callsign labels; a tap still shows a plane's details |
 | Views in the header button cycle | Tick the views the header button (and `next_view`/`prev_view`) visits; the others are skipped |
