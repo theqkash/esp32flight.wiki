@@ -8,7 +8,7 @@ A live precipitation overlay on the map views and the ambient screensaver. No ke
 
 ## ISS on the radar
 
-The International Space Station appears as its own marker whenever its ground track crosses your area, with altitude and speed that make everything else look parked. Position from wheretheiss.at, no key needed.
+The International Space Station appears as its own marker whenever its ground track crosses your area, with altitude and speed that make everything else look parked. Its position is computed on the device from CelesTrak orbit data refreshed twice a day (wheretheiss.at as a fallback), no key needed.
 
 ## Weather balloons (SondeHub)
 
@@ -34,7 +34,7 @@ Adds the TAF (terminal aerodrome forecast) of your nearest reporting airport to 
 
 ## Satellites you can see
 
-After dusk, sunlit satellites low enough to catch the sunlight while your sky is dark are often bright enough to see with the naked eye. With **Satellites you can see** on, the device downloads CelesTrak's "visual" set (about 150 of the brightest objects: the ISS, Tiangong, Hubble, old rocket bodies) twice a day and computes their positions itself with the SGP4 orbit model. The radar then shows the highest one above 10 degrees, with its direction and how many others are up (for example `SL-16 R/B 24° NW +3 more`).
+After dusk, sunlit satellites low enough to catch the sunlight while your sky is dark are often bright enough to see with the naked eye. With **Satellites you can see** on, the device downloads CelesTrak's "visual" set (about 150 of the brightest objects: the ISS, Tiangong, Hubble, old rocket bodies) twice a day and computes their positions itself with the SGP4 orbit model. The radar then shows the highest one above 10 degrees, with its direction and how many others are up (for example `Satellite: SL-16 (rocket stage) 24° NW +3 more`; most of the brightest objects up there are spent upper stages of old rockets).
 
 A few minutes before a pass of the ISS, Tiangong or Hubble that climbs above 25 degrees in a dark sky, you get a push (ntfy/webhook) and an on-screen note with the time, where it appears and where it is highest. No key needed. Off by default.
 
